@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metals: structure, bonding, properties and alloys</title>
+<style>
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#171a4a;color:#f2f4ff;font:17px/1.5 'Trebuchet MS',Verdana,sans-serif}
+main{max-width:900px;margin:auto;padding:12px}
+header{text-align:center;border:3px double #ffb627;border-radius:14px;padding:8px}
+h1,h2{color:#57f2ff;border-bottom:4px solid #ffb627;margin:14px 0 8px}
+button,select{font:bold 15px sans-serif;background:#ffb627;color:#111;border:2px solid #111;border-radius:10px;padding:7px 12px;margin:3px}
+.card,.q{background:#232766;border:3px solid #57f2ff;border-radius:14px;padding:10px 14px;margin:10px 0}
+svg{display:block;max-width:100%;height:auto;margin:auto}
+.b{display:inline-block;border-radius:20px;padding:0 9px;font-size:12px;font-weight:bold;color:#111;background:#ffe45c;margin:2px}
+#bar{height:10px;background:#444;border-radius:5px}#fill{height:100%;background:#57f2ff;width:0}
+#sub{background:#000;color:#fff;border-radius:8px;padding:8px 14px}
+.e{animation:j 1.6s ease-in-out infinite alternate}@keyframes j{from{transform:translate(-3px,-3px)}to{transform:translate(3px,3px)}}
+.flow{animation:f 2s linear infinite}@keyframes f{to{transform:translateX(70px)}}
+.slide{animation:s 3s ease-in-out infinite alternate}@keyframes s{0%,20%{transform:none}80%,100%{transform:translateX(70px)}}
+.heat{animation:h .15s linear infinite alternate}@keyframes h{to{transform:translate(4px,-3px)}}
+.paused *{animation-play-state:paused!important}
+.ans{display:none;border:2px dashed #7dff9b;border-radius:10px;padding:6px 12px;margin-top:6px}.teach .ans{display:block}.teach .line{display:none}
+.line{height:28px;border-bottom:2px dotted #99a}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #57f2ff;padding:3px 6px;text-align:left}
+.pulse{animation:p 1.2s infinite alternate}@keyframes p{to{background:#6a2c91}}.same{background:#146b3a}
+#work{display:none}.w #work{display:block}.w #lesson{display:none}
+@page{size:A4;margin:12mm}
+@media print{body{background:#fff;color:#111}#work{display:block!important}#lesson,.bar{display:none!important}.card,.q{background:#fff;color:#111}h1,h2{color:#1d2275;break-after:avoid}.pb{break-before:page}.q,tr{break-inside:avoid}main{padding:0}}
+</style></head><body><main>
+<header><div style="font-size:22px;font-weight:bold">Lesson designed by Aasia Khawar</div>
+<p lang="ur" dir="rtl" style="font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;font-size:24px;line-height:2.2;margin:6px 0">زندگی ہو مِری پروانے کی صورت یا رب<br>علم کی شمع سے ہو مجھ کو محبّت یا رب</p>
+<div><i>May my life be like the moth’s, O Lord; may I love the lamp of knowledge.</i><br>Allama Iqbal, “Bachche ki Dua”, Bang-e-Dara</div></header>
+<div class="bar"><button onclick="mode(0)">Animated lesson</button><button onclick="mode(1)">Worksheet</button></div>
+<div id="lesson"><h1>Metal City: structure, bonding and alloys</h1><div class="legend"></div>
+<div><button onclick="play()">Play</button><button onclick="pause()">Pause</button><button onclick="replay()">Replay</button><button onclick="step(-1)">Previous</button><button onclick="step(1)">Next</button><button id="mute" onclick="toggleMute()">Mute</button> <label>Speed <input type="range" id="speed" min="0.6" max="1.5" step="0.1" value="1"></label> <select id="voice" aria-label="Voice"></select></div>
+<div id="bar"><div id="fill"></div></div><h2 id="title"></h2><div id="stage" class="card"></div><p id="sub"></p><p><b id="take"></b></p><button onclick="note.hidden=!note.hidden">Teacher Note</button><div id="note" class="card" hidden></div></div>
+<div id="work"><div class="bar"><button onclick="document.body.classList.toggle('teach')">Show / Hide solutions</button><button onclick="print()">Print / Save as PDF</button></div>
+<h1>Metals and alloys: practice worksheet (4CH1 Paper 2 style)</h1><p>Name: ______________ Class: ______ Date: ______</p><div class="legend"></div><div id="qs"></div></div>
+<p style="text-align:center">© Aasia Khawar</p></main>
+<script>
+// lattice: c = ion charge (electrons per ion), a = alloy, m = '', 'slide', 'flow', 'heat' or 'letters'
+function lat(c=1,a=0,m='',w=420){const N=5,R=3,g=70;let top='',low='';
+for(let r=0;r<R;r++)for(let k=0;k<N;k++){const x=50+k*g,y=45+r*g,id=r*N+k;let col='#ffb627',rad=21;
+if(a&&[1,8,12].includes(id)){col='#a77bff';rad=28}if(a>1&&[3,6,14].includes(id)){col='#2fc6b7';rad=14}
+let s=`<g class="${m=='heat'?'heat':''}"><circle cx="${x}" cy="${y}" r="${rad+3}" fill="none" stroke="#57f2ff" stroke-opacity=".45" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${rad}" fill="${col}" stroke="#111" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${rad<20?11:15}" font-weight="bold" fill="#111">${c>1?c:''}+</text></g>`;
+[[35,0],[0,35],[35,35]].slice(0,c).forEach((o,n)=>s+=`<g class="${m=='flow'?'flow':'e'}" style="animation-delay:-${(id+n)*(m=='flow'?0:.3)}s"><circle cx="${x+o[0]}" cy="${y+o[1]}" r="5" fill="#00e5ff" stroke="#111"/></g>`);
+r?low+=s:top+=s}
+let extra='';if(m=='slide')extra='<path d="M2 45h35l-9-7m9 7l-9 7" stroke="#ff3b3b" stroke-width="6" fill="none"/>';
+if(m=='flow')extra='<text x="200" y="245" fill="#c99700" font-size="18" font-weight="bold">⚡ electrons drift → +</text><text x="10" y="245" fill="#ff8a3d" font-size="18">− end</text>';
+if(m=='letters')extra='<path d="M50 45L20 240M85 45L150 240" stroke="#888" stroke-width="2"/><g font-size="20" font-weight="bold" fill="#c99700"><text x="12" y="255">X</text><text x="150" y="255">Y</text></g>';
+return `<svg width="${w}" viewBox="0 0 450 260" role="img" aria-label="metal lattice: positive ions and delocalised electrons"><g class="${m=='slide'?'slide':''}">${top}</g>${low}${extra}</svg>`}
+function ionic(w=420){let s=['',''];for(let r=0;r<2;r++)for(let k=0;k<5;k++){const p=(r+k)%2;s[r]+=`<circle cx="${50+k*70}" cy="${50+r*70}" r="30" fill="${p?'#ff7a7a':'#8fd36b'}"/><text x="${50+k*70}" y="${57+r*70}" text-anchor="middle" font-size="22" fill="#111">${p?'+':'−'}</text>`}
+return `<svg width="${w}" viewBox="0 0 450 160"><g class="slide">${s[0]}</g>${s[1]}</svg>`}
+const iso=()=>'<svg width="360" viewBox="0 0 360 220">'+[0,1,2].map(z=>[0,1,2].map(r=>[0,1,2,3].map(k=>`<circle cx="${40+k*60+r*30}" cy="${70+r*32+z*45-z*r*0}" r="18" fill="#ffb627" stroke="#111" opacity="${.65+z*.17}"/>`).join('')).join('')).join('')+'</svg>';
+const key=(c,t)=>`<span class="b" style="background:${c}">${t}</span>`;
+document.querySelectorAll('.legend').forEach(e=>e.innerHTML=key('#ffb627','+ metal ion (A)')+key('#00e5ff','delocalised electron')+key('#a77bff','larger atom B')+key('#2fc6b7','smaller atom C')+key('#ff6a6a','force')+'<br>⚡CONDUCTS 🔨MALLEABLE 🧵DUCTILE 🔥HIGH MELTING POINT ⭐SHINY 🛡HARD/STRONG');
+const B=t=>`<span class="b">${t}</span>`,cards=a=>a.map(x=>`<div class="card">${x}</div>`).join('');
+const SHOW='<table><tr><th></th><th>Metal</th><th>Ionic</th><th>Simple molecular</th><th>Giant covalent</th></tr>'+[['Bonding / attraction','+ ions and delocalised electrons','oppositely charged ions','covalent bonds; weak forces between molecules','covalent bonds'],['Structure','giant lattice','giant lattice','separate molecules','giant network'],['Melting point','usually high','high','low','very high'],['Conducts: solid','yes','no','no','no (graphite yes)'],['Molten','yes','yes','no','usually no'],['In water','does not dissolve (some react)','yes, if soluble','usually no','does not dissolve'],['Malleable','yes','no, brittle','no','no'],['Example','Cu','NaCl','H₂O','diamond']].map(r=>'<tr>'+r.map((c,i)=>`<td class="${/^giant|^usually high|^high|^very/.test(c)?'same':i==1&&c=='yes'?'pulse':''}">${c}</td>`).join('')+'</tr>').join('')+'</table><small>Green: key similarity. Pulsing: conduction that sets metals apart.</small>';
+const QZ=[['What carries charge in a metal?',['ions','delocalised electrons','molecules'],1],['Metallic bonding is attraction between…',['ions and electrons','two atoms','+ and − ions'],0],['Why are metals malleable?',['bonds vanish','layers slide','ions melt'],1],['An alloy is…',['a compound','a mixture','an element'],1],['Why are alloys harder?',['layers are distorted','more electrons always','covalent bonds'],0]];
+// [title, narration, takeaway, teacher note, visual]
+const S=[
+['Bend or shatter?','A copper wire bends into a loop. A salt crystal shatters. Why are they so different?','The answer is in the structure.','Show a wire and a salt crystal.',()=>'<p style="font-size:46px;text-align:center">➰ 🍳 🪙 🌉 vs 🧂💥</p>'],
+['Atoms become ions','Metals sit on the left of the Periodic Table. They let go of their outer electrons. Positive ions are left behind.','Metals form positive ions.','Charge equals electrons lost.',()=>cards(['Na → Na⁺ + e⁻','Mg → Mg²⁺ + 2e⁻','Al → Al³⁺ + 3e⁻'])],
+['The electron sea','Picture islands in a moving sea. The islands are positive ions. The sea is delocalised electrons. Opposite charges attract.','Metallic bonding: electrostatic attraction between positive ions and delocalised electrons.','Contrast: ionic is + and − ions; covalent is a shared pair and two nuclei.',()=>lat(1)+'<p>Gold circles: positive ions in regular layers. Cyan dots: delocalised electrons. Glow: electrostatic attraction.</p>'+cards(['Ionic: attraction between oppositely charged ions','Covalent: attraction between a shared pair of electrons and two nuclei'])],
+['A giant lattice','Layer upon layer, on and on. This is a giant metallic lattice.','Regular layers of positive ions.','3D view is a simplified packing model.',iso],
+['Hard to melt '+'🔥','Pulling ions apart takes energy. More charge and more electrons mean a stronger pull.','Strong attractions need much energy to overcome.','Stretch: Na 98, Mg 650, Al 660 °C. Mg and Al are close; boiling points differ far more.',()=>B('🔥HIGH MELTING POINT')+'<h3>Na⁺</h3>'+lat(1,0,'heat',300)+'<h3>Mg²⁺</h3>'+lat(2,0,'heat',300)+'<h3>Al³⁺</h3>'+lat(3,0,'heat',300)],
+['Carrying the current','Connect a battery. The free-moving electrons drift through, like a river. Heat travels too.','Delocalised electrons carry charge, solid or molten.','Thermal: electrons and vibrating ions transfer energy.',()=>B('⚡CONDUCTS')+lat(1,0,'flow')],
+['Bend, do not break','Hit a metal and its layers slide, like people shuffling along in a crowd. The sea still holds them. In salt, like charges meet and repel.','Layers slide; attraction remains.','Ductile: drawn into wires. Shiny and sonorous are enrichment.',()=>B('🔨MALLEABLE')+B('🧵DUCTILE')+B('⭐SHINY')+'<p style="font-size:30px">🔨</p>'+lat(1,0,'slide')+'<p>Ionic crystal:</p>'+ionic()],
+['Soft metal, tough alloy','Pure metal ions are all one size, so layers slide easily. Add different sized atoms. The layers are disrupted and jam.','Alloys are harder than pure metals.','An alloy is a mixture of a metal and one or more elements, usually metals or carbon.',()=>'<h3>Pure metal: layers slide</h3>'+lat(1,0,'slide')+'<h3>🛡 Alloy: distorted layers resist sliding</h3>'+lat(1,2)],
+['Alloy gallery','Meet the city’s tough citizens.','Composition decides property and use.','4CH1 names low-carbon, high-carbon and stainless steels. The rest is enrichment.',()=>'<table><tr><th>Alloy</th><th>Made of</th><th>Property</th><th>Use</th></tr>'+[['Low-carbon steel','Fe + C','malleable, strong','car bodies'],['High-carbon steel','Fe + more C','hard, brittle','tools'],['Stainless steel','Fe + Cr + Ni','resists corrosion','cutlery'],['Brass*','Cu + Zn','hard, resists corrosion','taps'],['Bronze*','Cu + Sn','hard','statues'],['Solder*','Sn + Cu (lead-free)','low melting point','joining wires'],['Duralumin*','Al + Cu','strong, low density','aircraft'],['18-carat gold*','75% Au + Cu, Ag','harder than gold','jewellery'],['Amalgam*','Hg + other metals','sets hard','some fillings']].map(r=>'<tr><td>'+r.join('</td><td>')+'</td></tr>').join('')+'</table><small>* enrichment</small>'],
+['The showdown','Four kinds of structure step into the ring. Who conducts? Who bends?','Metals conduct when solid and molten.','Ask pupils to hide a column and predict it.',()=>SHOW],
+['Quick quiz','Five questions. Are you ready?','Check any you missed.','Pause here.',()=>QZ.map((q,i)=>`<p>${i+1}. ${q[0]} ${q[1].map((o,j)=>`<button onclick="this.parentNode.lastElementChild.textContent=${j==q[2]}?' ✅ Correct':' ❌ Try again'">${o}</button>`).join('')}<b></b></p>`).join('')],
+['Three things to remember','One: positive ions attract delocalised electrons. Two: electrons move and layers slide. Three: alloys jam the layers.','Well done, citizens of Metal City!','Exit ticket.',()=>'<p class="pulse" style="font-size:40px;text-align:center">🏙️✨</p>']];
+let i=0,playing=0,muted=0,tok=0,timer,paused=0;
+function show(){const s=S[i];title.textContent=`${i+1}. ${s[0]}`;stage.innerHTML=s[4]();sub.textContent=s[1];take.textContent='Takeaway: '+s[2];note.textContent=s[3];fill.style.width=(i+1)/S.length*100+'%'}
+function stop(){tok++;clearTimeout(timer);window.speechSynthesis&&speechSynthesis.cancel()}
+function say(){stop();if(!playing||i==10)return;const t=tok,next=()=>{if(t==tok&&playing&&i<S.length-1){i++;show();say()}};
+if(muted||!window.speechSynthesis){timer=setTimeout(next,10000/speed.value);return}
+const u=new SpeechSynthesisUtterance(S[i][1]+' '+S[i][2]);u.rate=.9*speed.value;u.voice=speechSynthesis.getVoices()[voice.value]||null;u.onend=()=>timer=setTimeout(next,2000);speechSynthesis.speak(u)}
+function play(){playing=1;document.body.classList.remove('paused');if(paused&&!muted&&window.speechSynthesis&&speechSynthesis.speaking){paused=0;speechSynthesis.resume()}else{paused=0;say()}}
+function pause(){playing&&(paused=1);document.body.classList.add('paused');clearTimeout(timer);window.speechSynthesis&&speechSynthesis.pause()}
+function replay(){paused=0;show();play()}
+function step(d){i=Math.max(0,Math.min(S.length-1,i+d));paused=0;show();say()}
+function toggleMute(){muted=!muted;mute.textContent=muted?'Unmute':'Mute';say()}
+function voices(){voice.innerHTML=speechSynthesis.getVoices().map((v,n)=>`<option value="${n}">${v.name}</option>`).join('')}
+if(window.speechSynthesis){voices();speechSynthesis.onvoiceschanged=voices}
+function mode(w){playing=0;stop();document.body.classList.toggle('w',!!w)}
+// [stars, marks, command, topic, tag, question, answer, explanation, common mistake, solution diagram]
+const W={
+'A: bonding and structure':['Use the words ions, delocalised electrons and electrostatic.',[
+[1,1,'Name','Particles','','Name the negative particles that move through a metal lattice.','Delocalised electrons (1)','They have left the outer shells.','Saying free ions.'],
+[1,2,'State','Definition','','State what is meant by metallic bonding.','Electrostatic attraction between positive ions (1) and delocalised electrons (1)','Two charged particles, one force.','Leaving out electrostatic.',()=>lat(1,0,'',220)],
+[1,2,'Name','Labelling','','Name particle X and particle Y in the diagram.','X: positive metal ion (1); Y: delocalised electron (1)','X is large and positive.','Calling X an atom or a proton.',()=>lat(1,0,'',220),()=>lat(1,0,'letters',300)],
+[2,1,'Give','Ions','','Give the formula of the ion in an aluminium lattice.','Al³⁺ (1)','Three outer electrons are lost.','Writing Al³⁻.'],
+[2,2,'Draw','2D diagram','','Draw a 2D diagram of magnesium metal showing at least four ions.','Regular rows of Mg²⁺ (1); delocalised electrons, two per ion (1)','Charges must balance.','Drawing Mg⁺ or pairs of shared electrons.',()=>lat(2,0,'',260)],
+[2,2,'Describe','Structure','','Describe the structure of a solid metal.','Giant lattice (1); regular layers of positive ions in delocalised electrons (1)','Giant means repeating throughout.','Saying molecules.',()=>lat(1,0,'',220)]]],
+'B: explaining properties':['Structure first, then the property.',[
+[1,2,'Explain','Conduction','⚡','Explain why copper conducts electricity.','Delocalised electrons (1) move and carry charge (1)','Movement is essential.','Saying the ions carry the current.',()=>lat(1,0,'flow',220)],
+[1,1,'State','Malleability','🔨','State what malleable means.','Can be hammered or bent into shape (1)','Ductile means drawn into wires.','Confusing the two.'],
+[2,2,'Explain','Malleability','🔨','Explain why metals are malleable.','Layers of ions can slide (1); delocalised electrons keep attracting them (1)','Bonding is not lost.','Saying bonds break permanently.',()=>lat(1,0,'slide',220)],
+[2,2,'Explain','Ductility','🧵','Explain why copper can be made into wires.','Layers slide over each other (1); attraction to electrons holds them together (1)','Same idea as malleability.','Saying copper melts.'],
+[2,3,'Explain','Melting point','🔥','Explain why iron has a high melting point.','Giant structure (1); strong electrostatic attraction between ions and delocalised electrons (1); much energy needed to overcome it (1)','Energy links to attraction.','Saying the atoms melt or covalent bonds break.'],
+[2,2,'Explain','Liquid metal','⚡','Explain why molten sodium still conducts.','Electrons remain delocalised (1) and can move (1)','Melting does not remove them.','Saying only ions move.'],
+[3,3,'Compare','Na, Mg, Al','🔥','Melting points are Na 98, Mg 650, Al 660 °C. Explain why sodium’s is much lower than the others.','Na⁺ has a smaller charge (1); fewer delocalised electrons per ion (1); weaker attraction needs less energy (1)','Compare both factors.','Saying sodium has fewer layers.',()=>lat(2,0,'',220)],
+[3,2,'Suggest','Thermal','','Suggest how heat passes along a metal pan.','Moving delocalised electrons transfer energy (1); vibrating ions pass it to neighbours (1)','Two carriers.','Saying particles travel from one end as a gas.',()=>lat(1,0,'heat',220)]]],
+'C: alloys':['Mention different sizes and layers.',[
+[1,2,'State','Definition','','State what is meant by an alloy.','Mixture of a metal (1) with one or more other elements (1)','Not chemically combined.','Calling it a compound.'],
+[1,1,'Name','Steel','🛡','Name the non-metal in steel.','Carbon (1)','Steel is mainly iron.','Saying chromium.'],
+[1,1,'Give','Uses','🛡','Give one use of stainless steel.','Cutlery / sinks (1)','It resists corrosion.','Giving a property only.'],
+[2,2,'Give','Brass (enrichment)','','Give the two metals in brass.','Copper (1); zinc (1)','Bronze uses tin.','Swapping brass and bronze.'],
+[2,3,'Explain','Hardness','🛡','Explain why an alloy is harder than the pure metal.','Atoms of different sizes (1); distort the regular layers (1); so layers slide less easily (1)','Size, layers, sliding.','Saying bonds are stronger, with no layers.',()=>lat(1,1,'',220)],
+[2,2,'Draw','Alloy lattice','','Draw a 2D alloy lattice with metal A and larger atoms B.','Two clearly different sizes (1); layers distorted (1)','Draw mostly A.','All circles the same size.',()=>lat(1,1,'',260)],
+[2,2,'Compare','Steels','🛡','Compare the properties of low-carbon and high-carbon steel.','High-carbon is harder (1); low-carbon is more malleable (1)','Write a comparison.','Describing one only.'],
+[3,2,'Suggest','Pure metal','🔨','Suggest why pure iron is unsuitable for a bridge.','Too soft / bends easily (1) because layers slide easily (1)','Link to use.','Only saying it rusts.']]],
+'D: comparisons':['Say which particles are charged and whether they can move.',[
+[1,1,'Name','Solid conductors','⚡','Which conducts when solid: copper, sodium chloride or water?','Copper (1)','It has mobile electrons.','Choosing sodium chloride.'],
+[2,2,'Explain','Ionic solid','⚡','Explain why solid sodium chloride does not conduct.','Ions are in fixed positions (1) so cannot move to carry charge (1)','Ions present, but fixed.','Saying it has no charged particles.'],
+[2,2,'Explain','Molten ionic','⚡','Explain why molten sodium chloride conducts.','Ions are free to move (1) and carry charge (1)','Ions, not electrons.','Mentioning delocalised electrons.'],
+[2,2,'Explain','Molecular','','Explain why sulfur does not conduct.','Molecules have no charge (1); no delocalised electrons or mobile ions (1)','Nothing charged can move.','Saying bonds are weak.'],
+[3,3,'Compare','Brittleness','🔨','Compare what happens when copper and sodium chloride are hit.','Copper layers slide and it bends (1); in NaCl like charges meet (1); repel and it shatters (1)','Use the word whereas.','Saying ionic bonds are weak.',()=>lat(1,0,'slide',220)+ionic(220)],
+[3,3,'Compare','Graphite','⚡','Compare how graphite and copper are bonded, and give one similarity.','Graphite has covalent bonds in layers (1); copper has metallic bonding (1); both have delocalised electrons (1)','Similarity and difference.','Saying graphite is a metal.']]],
+'E: data and application':['Quote the data, then judge.',[
+[1,1,'Deduce','Data','⚡','Use the table. Which material is the best conductor?','Copper (1)','Largest number.','Choosing by melting point.'],
+[2,2,'Explain','Filament','🔥','Choose a material for a very hot lamp filament and give a reason.','Tungsten (1); very high melting point (1)','Match property to job.','Choosing the best conductor.'],
+[2,2,'Suggest','Cables','⚡','Overhead power cables are often aluminium, not copper. Suggest why.','Much lower density (1); still a good conductor (1)','Trade-off.','Saying aluminium conducts better.'],
+[3,4,'Evaluate','Choice','🛡','Evaluate brass and copper for an outdoor door handle.','Brass harder (1); wears less (1); copper conducts better but this is not needed (1); justified choice (1)','Relevant properties only.','No decision.']]],
+'F: long question':['Plan one mark per idea.',[
+[1,2,'Describe','Bonding','','(a) Describe the bonding in aluminium.','Positive ions and delocalised electrons (1); electrostatic attraction (1)','Name both particles.','Saying shared pairs between two atoms.',()=>lat(3,0,'',220)],
+[2,2,'Explain','Conduction','⚡','(b) Explain why aluminium conducts electricity.','Delocalised electrons (1) can move and carry charge (1)','Mobile charge.','Saying free ions.'],
+[2,2,'Explain','Malleability','🔨','(c) Explain why aluminium foil can be made by rolling.','Layers slide (1); bonding remains (1)','Rolling changes shape.','Saying it melts.'],
+[3,3,'Explain','Alloy','🛡','(d) Aircraft use an aluminium alloy. Explain why it is stronger.','Different sized atoms (1); layers distorted (1); sliding is harder (1)','Three linked steps.','Saying it is a compound.',()=>lat(3,1,'',220)],
+[3,1,'Suggest','Use','','(e) Suggest one other property that makes it suitable.','Low density (1)','Aircraft must be light.','Saying cheap.']]]};
+const DATA='<table><tr><th>Material (approx.)</th><th>Melting point /°C</th><th>Relative conductivity</th><th>Density g/cm³</th></tr><tr><td>Copper</td><td>1085</td><td>100</td><td>8.9</td></tr><tr><td>Aluminium</td><td>660</td><td>61</td><td>2.7</td></tr><tr><td>Tungsten</td><td>3420</td><td>30</td><td>19.3</td></tr><tr><td>Brass</td><td>930</td><td>28</td><td>8.5</td></tr></table>';
+let idx='',body='';for(const k in W){const[tip,list]=W[k],c=k[0];
+body+=`<section class="pb"><h2>Section ${k}</h2>${c=='E'?DATA:''}`+list.map((q,n)=>{const[s,m,cmd,t,g,text,a,how,bad,d,qd]=q,id=c+(n+1);
+idx+=`<tr><td>${id}</td><td>${t}</td><td>${'★'.repeat(s)}</td><td>${m}</td><td>${cmd}</td><td>${g||'–'}</td></tr>`;
+return `<div class="q"><b>${id}</b> ${g} ${text} <b>[${m}]</b><br><small>Style: modelled on past-paper type</small>${qd?qd():''}${'<div class="line"></div>'.repeat(cmd=='Draw'?5:Math.min(m,4))}<div class="ans"><b>Marks:</b> ${a}<br><b>Why:</b> ${how}<br><b>Common mistake:</b> ${bad}${d?d():''}</div></div>`}).join('')+`<div class="ans"><b>Examiner tip:</b> ${tip}</div></section>`}
+qs.innerHTML=`<h2>Question index</h2><table><tr><th>Q</th><th>Topic</th><th>Level</th><th>Marks</th><th>Command</th><th>Tag</th></tr>${idx}</table>`+body;
+show();
+</script></body></html>
